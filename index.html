@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Word Relay Game with Clue</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#eef2ff;
+text-align:center;
+padding:30px;
+}
+
+.game{
+background:white;
+max-width:650px;
+margin:auto;
+padding:25px;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.15);
+}
+
+h1{
+color:#333;
+}
+
+.rules{
+text-align:left;
+background:#f7f7f7;
+padding:15px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.word{
+font-size:28px;
+font-weight:bold;
+margin:20px;
+color:#2c3e50;
+}
+
+.clue{
+font-size:18px;
+color:#444;
+margin-bottom:15px;
+}
+
+input{
+padding:10px;
+font-size:18px;
+width:220px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#45a049;
+}
+
+.message{
+margin-top:15px;
+font-weight:bold;
+}
+
+.score{
+margin-top:15px;
+font-size:18px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="game">
+
+<h1>Word Relay Game</h1>
+
+<div class="rules">
+<b>Rules:</b>
+<ul>
+<li>Use English vocabulary only.</li>
+<li>The word must start with the last letter of the previous word.</li>
+<li>You cannot repeat words.</li>
+<li>Use the clue to help you guess the word.</li>
+</ul>
+</div>
+
+<div class="word" id="currentWord">Apple</div>
+
+<div class="clue">
+Clue: <span id="clueText">A big gray animal with a long trunk</span>
+</div>
+
+<input id="inputWord" placeholder="Type the word">
+<button onclick="checkWord()">Submit</button>
+
+<div class="message" id="message"></div>
+
+<div class="score">Score: <span id="score">0</span></div>
+
+</div>
+
+<script>
+
+let score = 0;
+let currentWord = "apple";
+
+let usedWords = ["apple"];
+
+/* Vocabulary with clues */
+const words = [
+{word:"elephant", clue:"A big gray animal with a long trunk"},
+{word:"tiger", clue:"A large orange animal with black stripes"},
+{word:"rabbit", clue:"A small animal with long ears"},
+{word:"tree", clue:"A tall plant with leaves"},
+{word:"egg", clue:"A food that comes from chickens"},
+{word:"goat", clue:"A farm animal with horns"},
+{word:"tea", clue:"A hot drink made from leaves"},
+{word:"ant", clue:"A very small hardworking insect"},
+{word:"top", clue:"The highest part of something"},
+{word:"pen", clue:"A tool used for writing"},
+{word:"night", clue:"The time when it is dark"},
+{word:"teacher", clue:"A person who helps students learn"}
+];
+
+let currentIndex = 0;
+document.getElementById("clueText").innerText = words[currentIndex].clue;
+
+function checkWord(){
+
+let input = document.getElementById("inputWord").value.toLowerCase().trim();
+let message = document.getElementById("message");
+
+if(input === ""){
+message.innerHTML = "Type a word!";
+message.style.color = "red";
+return;
+}
+
+let expectedWord = words[currentIndex].word;
+let lastLetter = currentWord.slice(-1);
+
+/* check relay rule */
+if(input.charAt(0) !== lastLetter){
+message.innerHTML = "Word must start with '"+lastLetter+"'";
+message.style.color = "red";
+return;
+}
+
+/* check correct word */
+if(input !== expectedWord){
+message.innerHTML = "Incorrect word. Check the clue!";
+message.style.color = "red";
+return;
+}
+
+/* correct answer */
+score++;
+currentWord = input;
+usedWords.push(input);
+
+document.getElementById("score").innerText = score;
+document.getElementById("currentWord").innerText = input;
+
+message.innerHTML = "Correct!";
+message.style.color = "green";
+
+/* next question */
+currentIndex++;
+
+if(currentIndex < words.length){
+document.getElementById("clueText").innerText = words[currentIndex].clue;
+}else{
+document.getElementById("clueText").innerText = "Game Finished!";
+}
+
+document.getElementById("inputWord").value = "";
+
+}
+
+</script>
+
+</body>
+</html>
